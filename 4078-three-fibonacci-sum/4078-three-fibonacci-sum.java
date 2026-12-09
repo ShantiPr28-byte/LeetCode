@@ -1,21 +1,16 @@
 class Solution {
     public boolean threeFibonacciSum(int n) {
-        if(n == 2) return true;
+        int t1 = 0;
+        int t2 = 1;
+        int sum = 2*(t1+t2);
 
-        int prev2 = 0;
-        int prev = 1;
-        int curr = 1;
-        int sum = 0;
-        
-        for(int i = 3; i <= n; i++) {
-            int temp = curr + prev;
-            prev2 = prev;
-            prev = curr;
-            curr = temp;
-
-            sum = prev2 + prev + curr;
-            if(sum > n) return false;
+        while(sum <= n) {
             if(sum == n) return true;
+
+            int temp = t1 + t2;
+            t1 = t2;
+            t2 = temp;
+            sum = 2*(t1+t2);
         }
 
         return false;

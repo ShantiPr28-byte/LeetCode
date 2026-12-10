@@ -17,12 +17,6 @@ class Solution {
             map.put(curr, index);
         }
 
-        int[] ans = new int[nums.length];
-
-        for(Map.Entry<Integer, Integer> entry : map.entrySet()) {
-            ans[entry.getValue()] = entry.getKey();
-        }
-
-        return ans;
+        return nums;
     }
 }

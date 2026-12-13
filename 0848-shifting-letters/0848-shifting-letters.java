@@ -1,23 +1,14 @@
 class Solution {
     public String shiftingLetters(String s, int[] shifts) {
         int n = s.length();
-
-        shifts[n-1] = shifts[n-1] % 26;
-        for(int i = n-2; i >= 0; i--) {
-            shifts[i] = (shifts[i] % 26 + shifts[i+1]) % 26;
-        }
-
         char[] arr = s.toCharArray();
 
-        for(int i = 0; i < n; i++) {
-            int val = s.charAt(i) + shifts[i];
+        int sum = 0;
 
-            if(val > 122) {
-                val -= 26;
-                arr[i] = (char) val;
-            } else {
-                arr[i] = (char) val;
-            }
+        for(int i = n - 1; i >= 0; i--) {
+            sum = (sum + shifts[i] % 26) % 26;
+
+            arr[i] = (char) ('a' + (arr[i] - 'a' + sum) % 26);
         }
 
         return new String(arr);

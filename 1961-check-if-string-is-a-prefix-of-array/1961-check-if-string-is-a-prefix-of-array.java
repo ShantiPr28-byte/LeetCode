@@ -7,6 +7,10 @@ class Solution {
             if(str.equals(s)) {
                 return true;
             }
+
+            if(str.length() > s.length()) {
+                return false;
+            }
         }
 
         return false;
